@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V-DOM Pro // Raipur-Bhilai Niche Dust Mitigation Dashboard</title>
+    <meta name="description" content="Next-generation Vehicle Dust Outflow Mitigation dashboard integrating CG state environmental data, ABLS suction, and ultrasonic dust agglomeration.">
+    <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon-container">
+                    <div class="logo-icon-glow"></div>
+                    <i data-lucide="cpu" class="icon-primary icon-glow animate-pulse"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>V-DOM <span>PRO</span></h1>
+                    <p class="subtitle">Niche Vehicle Dust Suppression // Chhattisgarh NCAP Smart Corridor (NH-53)</p>
+                </div>
+            </div>
+            
+            <div class="header-metrics">
+                <div class="header-metric-box">
+                    <span class="lbl">CG Air Target</span>
+                    <span class="val text-emerald">-30% PM10</span>
+                </div>
+                <div class="divider"></div>
+                <div class="corridor-status">
+                    <div class="status-indicator">
+                        <span class="pulse-dot red" id="status-pulse"></span>
+                        <span class="status-label" id="status-text">CRITICAL CORRIDOR POLLUTION</span>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="geo-tag">
+                        <i data-lucide="map"></i>
+                        <span>NH-53 Sector (Raipur-Durg-Bhilai)</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT -->
+        <main class="dashboard-grid">
+            
+            <!-- COLUMN 1: CG ENVIRONMENTAL REPORTS & MAP -->
+            <section class="grid-col col-pain-points">
+                <!-- REAL WORLD CEBC REPORTS WIDGET -->
+                <div class="glass-card card-gradient-border">
+                    <div class="card-header">
+                        <div class="card-title-icon">
+                            <i data-lucide="bar-chart-3" class="text-rose"></i>
+                        </div>
+                        <h2>CECB Source Apportionment</h2>
+                    </div>
+                    <p class="section-desc">According to the Chhattisgarh Environment Conservation Board (CECB), road dust & transport comprise 42% of ambient PM10.</p>
+                    
+                    <!-- Source Apportionment Chart Bars -->
+                    <div class="source-bars">
+                        <div class="bar-item">
+                            <div class="bar-info">
+                                <span>Road Dust Resuspension</span>
+                                <span class="pct-val">30.0%</span>
+                            </div>
+                            <div class="bar-container">
+                                <div class="bar-fill fill-rose" style="width: 30%;"></div>
+                            </div>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar-info">
+                                <span>Construction Dust</span>
+                                <span class="pct-val">37.0%</span>
+                            </div>
+                            <div class="bar-container">
+                                <div class="bar-fill fill-slate" style="width: 37%;"></div>
+                            </div>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar-info">
+                                <span>Heavy Industrial Facilities</span>
+                                <span class="pct-val">21.0%</span>
+                            </div>
+                            <div class="bar-container">
+                                <div class="bar-fill fill-slate" style="width: 21%;"></div>
+                            </div>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar-info">
+                                <span>Direct Vehicular Exhaust</span>
+                                <span class="pct-val">12.0%</span>
+                            </div>
+                            <div class="bar-container">
+                                <div class="bar-fill fill-amber" style="width: 12%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert-box-niche">
+                        <i data-lucide="info" class="text-primary"></i>
+                        <span>V-DOM Pro directly targets <strong>Road Dust (30%)</strong> and spills that fuel vehicular dust resuspension.</span>
+                    </div>
+                </div>
+
+                <!-- DYNAMIC MAP AND HOTSPOT PANEL -->
+                <div class="glass-card card-gradient-border">
+                    <div class="card-header">
+                        <div class="card-title-icon">
+                            <i data-lucide="map-pin" class="text-primary"></i>
+                        </div>
+                        <h2>NH-53 Transport Corridor</h2>
+                    </div>
+                    
+                    <div class="svg-map-container">
+                        <svg viewBox="0 0 400 120" class="interactive-map">
+                            <!-- Background Grid lines -->
+                            <line x1="0" y1="20" x2="400" y2="20" stroke="rgba(255,255,255,0.02)" stroke-width="1"/>
+                            <line x1="0" y1="60" x2="400" y2="60" stroke="rgba(255,255,255,0.02)" stroke-width="1"/>
+                            <line x1="0" y1="100" x2="400" y2="100" stroke="rgba(255,255,255,0.02)" stroke-width="1"/>
+                            
+                            <!-- Highway Path -->
+                            <path d="M 30,80 C 100,20 180,90 250,50 T 370,60" fill="none" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>
+                            <path id="highway-active-path" d="M 30,80 C 100,20 180,90 250,50 T 370,60" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-dasharray="12 400" class="animated-highway"/>
+                            
+                            <!-- Hotspots -->
+                            <g class="map-node active" id="node-tatibandh" onclick="selectHotspot('tatibandh')">
+                                <circle cx="30" cy="80" r="12" class="node-glow"/>
+                                <circle cx="30" cy="80" r="6" class="node-core red"/>
+                                <text x="30" y="105" text-anchor="middle" class="map-label">Tatibandh</text>
+                            </g>
+                            <g class="map-node" id="node-kumhari" onclick="selectHotspot('kumhari')">
+                                <circle cx="125" cy="45" r="12" class="node-glow"/>
+                                <circle cx="125" cy="45" r="6" class="node-core orange"/>
+                                <text x="125" y="24" text-anchor="middle" class="map-label">Kumhari</text>
+                            </g>
+                            <g class="map-node" id="node-charoda" onclick="selectHotspot('charoda')">
+                                <circle cx="215" cy="65" r="12" class="node-glow"/>
+                                <circle cx="215" cy="65" r="6" class="node-core red"/>
+                                <text x="215" y="90" text-anchor="middle" class="map-label">Charoda</text>
+                            </g>
+                            <g class="map-node" id="node-bhilai3" onclick="selectHotspot('bhilai3')">
+                                <circle cx="295" cy="45" r="12" class="node-glow"/>
+                                <circle cx="295" cy="45" r="6" class="node-core orange"/>
+                                <text x="295" y="24" text-anchor="middle" class="map-label">Bhilai 3</text>
+                            </g>
+                            <g class="map-node" id="node-powerhouse" onclick="selectHotspot('powerhouse')">
+                                <circle cx="370" cy="60" r="12" class="node-glow"/>
+                                <circle cx="370" cy="60" r="6" class="node-core red"/>
+                                <text x="370" y="85" text-anchor="middle" class="map-label">Power House</text>
+                            </g>
+                        </svg>
+                    </div>
+                    
+                    <div class="hotspot-details-box" id="hotspot-details">
+                        <div class="details-header">
+                            <h4 id="hotspot-name">Tatibandh Junction</h4>
+                            <span class="badge badge-red" id="hotspot-status">Hazardous</span>
+                        </div>
+                        <div class="details-grid">
+                            <div class="detail-item">
+                                <span class="detail-lbl">CECB PM10</span>
+                                <span class="detail-val text-red" id="hotspot-pm10">485 µg/m³</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-lbl">Daily Trucks</span>
+                                <span class="detail-val" id="hotspot-volume">14,200/day</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-lbl">Avg. Speed</span>
+                                <span class="detail-val" id="hotspot-speed">24 km/h</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-lbl">Est. Spillage</span>
+                                <span class="detail-val" id="hotspot-spill">24 kg/truck</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COLUMN 2: VEHICLE SIMULATOR (NICHE TECH UPGRADES) -->
+            <section class="grid-col col-simulator">
+                <div class="glass-card card-gradient-border highlight">
+                    <div class="card-header">
+                        <div class="card-title-icon">
+                            <i data-lucide="zap" class="text-cyan"></i>
+                        </div>
+                        <h2>Dynamic Vehicle Simulator</h2>
+                        <div class="preset-selector">
+                            <label for="vehicle-type">Cargo Load:</label>
+                            <select id="vehicle-type" onchange="changeCargoType()">
+                                <option value="iron-ore">Iron Ore Fines (Dense, High Gasket Leakage)</option>
+                                <option value="coal">Coal / Slag (Turbulent Wind Erosion)</option>
+                                <option value="fly-ash">Fly Ash / Cement (Ultrafine Aerosolization)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- SIMULATION CANVAS -->
+                    <div class="simulator-canvas-container">
+                        <canvas id="vehicle-canvas" width="600" height="280"></canvas>
+                        
+                        <!-- Overlay Labels -->
+                        <div class="canvas-hud-overlay top-left">
+                            <div class="hud-item">
+                                <span class="hud-lbl">Simulated Velocity</span>
+                                <span class="hud-val text-cyan">65 km/h</span>
+                            </div>
+                        </div>
+                        <div class="canvas-hud-overlay top-right">
+                            <div class="hud-item alignment-right">
+                                <span class="hud-lbl">Outflow Status</span>
+                                <span class="hud-val text-orange" id="hud-outflow-velocity">Critical</span>
+                            </div>
+                        </div>
+                        
+                        <div class="dust-reduction-badge" id="hud-reduction-badge">
+                            <span class="title">Suppression Efficiency</span>
+                            <span class="pct" id="hud-suppression-pct">0%</span>
+                        </div>
+                    </div>
+
+                    <!-- NICHE & TRENDING ENGINEERING TOGGLES -->
+                    <div class="control-modules-section">
+                        <h3>Niche Engineering Optimizations (Trend Tech)</h3>
+                        <p class="section-desc">Activate cutting-edge, high-potential technologies designed to fully enclose and suppress tail spillage.</p>
+                        
+                        <div class="toggles-grid">
+                            <!-- Toggle 1: Smart Cover -->
+                            <div class="toggle-card" id="card-tarp" onclick="toggleTech('tarp')">
+                                <div class="toggle-icon">
+                                    <i data-lucide="shield-check" class="text-indigo"></i>
+                                </div>
+                                <div class="toggle-info">
+                                    <h4>Nanofiber Smart Cover</h4>
+                                    <p>PU-Silica Nanofiber. Piezoelectric auto-tensioners.</p>
+                                    <div class="tech-spec-row">
+                                        <span>Cost: ₹48,000</span>
+                                        <span class="tech-efficiency">+55% Wind-Shear reduction</span>
+                                    </div>
+                                </div>
+                                <div class="switch-container">
+                                    <div class="custom-switch" id="switch-tarp"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Toggle 2: EPDM/MRE Gasket -->
+                            <div class="toggle-card" id="card-gasket" onclick="toggleTech('gasket')">
+                                <div class="toggle-icon">
+                                    <i data-lucide="activity" class="text-emerald"></i>
+                                </div>
+                                <div class="toggle-info">
+                                    <h4>MRE Magnetic Seal</h4>
+                                    <p>Magnetorheological elastomer adapts to chassis vibration.</p>
+                                    <div class="tech-spec-row">
+                                        <span>Cost: ₹24,000</span>
+                                        <span class="tech-efficiency">99.8% Seam Leak seal</span>
+                                    </div>
+                                </div>
+                                <div class="switch-container">
+                                    <div class="custom-switch" id="switch-gasket"></div>
+                                </div>
+                            </div>
+
+                            <!-- Toggle 3: ABLS Suction -->
+                            <div class="toggle-card" id="card-aero" onclick="toggleTech('aero')">
+                                <div class="toggle-icon">
+                                    <i data-lucide="rotate-ccw" class="text-cyan"></i>
+                                </div>
+                                <div class="toggle-info">
+                                    <h4>ABLS Active Cyclone</h4>
+                                    <p>Boundary layer air suction. Traps dust in chassis filter.</p>
+                                    <div class="tech-spec-row">
+                                        <span>Cost: ₹45,000</span>
+                                        <span class="tech-efficiency">80% Plume capture</span>
+                                    </div>
+                                </div>
+                                <div class="switch-container">
+                                    <div class="custom-switch" id="switch-aero"></div>
+                                </div>
+                            </div>
+
+                            <!-- Toggle 4: Sonic Agglomerator -->
+                            <div class="toggle-card" id="card-mist" onclick="toggleTech('mist')">
+                                <div class="toggle-icon">
+                                    <i data-lucide="waveform" class="text-sky"></i>
+                                </div>
+                                <div class="toggle-info">
+                                    <h4>Sonic Dust Agglomerator</h4>
+                                    <p>Waterless 28kHz ultrasonic waves force PM2.5 to clump & fall.</p>
+                                    <div class="tech-spec-row">
+                                        <span>Cost: ₹32,000</span>
+                                        <span class="tech-efficiency">90% Dry Suppression</span>
+                                    </div>
+                                </div>
+                                <div class="switch-container">
+                                    <div class="custom-switch" id="switch-mist"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COLUMN 3: CALCULATORS & DYNAMIC STATS -->
+            <section class="grid-col col-impact">
+                <!-- REGIONAL FORECAST CALCULATOR -->
+                <div class="glass-card card-gradient-border">
+                    <div class="card-header">
+                        <div class="card-title-icon">
+                            <i data-lucide="sliders-horizontal" class="text-emerald"></i>
+                        </div>
+                        <h2>CG Corridor Impact Calculator</h2>
+                    </div>
+
+                    <div class="sliders-container">
+                        <!-- Slider 1 -->
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="slider-truck-volume">Daily Heavy Trucks (NH-53)</label>
+                                <span class="slider-value" id="val-truck-volume">12,000 <span class="unit-text">trucks</span></span>
+                            </div>
+                            <input type="range" id="slider-truck-volume" min="2000" max="20000" step="500" value="12000" oninput="calculateImpact()">
+                        </div>
+
+                        <!-- Slider 2 -->
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="slider-adoption">Smart Fleet Adoption</label>
+                                <span class="slider-value text-emerald" id="val-adoption">40%</span>
+                            </div>
+                            <input type="range" id="slider-adoption" min="0" max="100" step="5" value="40" oninput="calculateImpact()">
+                        </div>
+                    </div>
+
+                    <!-- CALCULATED METRICS -->
+                    <div class="impact-metrics-grid">
+                        <div class="metric-item">
+                            <div class="metric-icon bg-emerald-trans"><i data-lucide="leaf" class="text-emerald"></i></div>
+                            <div class="metric-text">
+                                <span class="metric-lbl">Daily Dust Prevented</span>
+                                <span class="metric-val text-emerald" id="impact-dust-prevented">64.8 Tons</span>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-icon bg-cyan-trans"><i data-lucide="navigation" class="text-cyan"></i></div>
+                            <div class="metric-text">
+                                <span class="metric-lbl">Commute Restored</span>
+                                <span class="metric-val text-cyan" id="impact-time-saved">10.0 Mins</span>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-icon bg-indigo-trans"><i data-lucide="wallet" class="text-indigo"></i></div>
+                            <div class="metric-text">
+                                <span class="metric-lbl">Monthly Material Saved</span>
+                                <span class="metric-val text-indigo" id="impact-savings">₹2.2 Cr</span>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-icon bg-sky-trans"><i data-lucide="heart-pulse" class="text-sky"></i></div>
+                            <div class="metric-text">
+                                <span class="metric-lbl">Corridor Health Index</span>
+                                <span class="metric-val text-sky" id="impact-health">+18% Improvement</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- REAL TIME AQI TREND GRAPH -->
+                    <div class="chart-container">
+                        <canvas id="impact-chart" height="150"></canvas>
+                    </div>
+                </div>
+
+                <!-- SPECIFICATIONS & MATERIAL COMPOSITION CARD -->
+                <div class="glass-card card-gradient-border">
+                    <div class="card-header">
+                        <div class="card-title-icon">
+                            <i data-lucide="database" class="text-sky"></i>
+                        </div>
+                        <h2>Material & Niche Technology Specs</h2>
+                    </div>
+                    
+                    <div class="spec-tabs">
+                        <button class="tab-btn active" onclick="switchSpecTab('epdm')">MRE Gasket</button>
+                        <button class="tab-btn" onclick="switchSpecTab('aero')">ABLS Cyclone</button>
+                        <button class="tab-btn" onclick="switchSpecTab('mist')">Sonic Aggl.</button>
+                    </div>
+
+                    <div class="tab-content" id="spec-content">
+                        <!-- Loaded dynamically in app.js -->
+                        <div class="spec-detail-box">
+                            <h4 id="spec-tech-title">MRE Dynamic Tailgate Seal (Magnetorheological Elastomer)</h4>
+                            <p id="spec-tech-desc">Integrates micro-magnetic channels. Stiffness adjust dynamically in response to vehicle body vibrations and payload shifts to preserve zero-gap containment.</p>
+                            <table class="spec-table">
+                                <thead>
+                                    <tr>
+                                        <th>Property</th>
+                                        <th>Target Specification / Material Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="spec-table-body">
+                                    <tr>
+                                        <td>Base Composition</td>
+                                        <td>Carbonyl Iron Particles (CIP) + EPDM Rubber Matrix</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Magnetic Response</td>
+                                        <td>Stiffness variance up to 4.2x under magnetic activation</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sealing Efficiency</td>
+                                        <td>99.8% hermetic seal for particulate sizes down to 5 microns</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Lifespan / Durability</td>
+                                        <td>24 Months (tested against coal/iron ore abrasions)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Unit Cost</td>
+                                        <td>₹24,000 ($290 USD) including controller system</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <div class="footer-left">
+                <p>&copy; 2026 Chhattisgarh State Transport & Environment Board. NCAP Intelligent Corridor Project.</p>
+            </div>
+            <div class="footer-right">
+                <span class="badge-status-ok"><i data-lucide="check-circle2"></i> V-DOM Pro System Active</span>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Link App Script -->
+    <script src="app.js"></script>
+</body>
+</html>
